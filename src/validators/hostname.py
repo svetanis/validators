@@ -110,7 +110,7 @@ def hostname(
         (Literal[True]): If `value` is a valid hostname.
         (ValidationError): If `value` is an invalid hostname.
     """
-    if not value:
+    if not value or len(value) > 255:
         return False
 
     if may_have_port and (host_seg := _port_validator(value)):
